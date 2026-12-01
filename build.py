@@ -13,7 +13,8 @@ SITE = "https://centumnova.github.io"
 EMAIL = "centumnova@gmail.com"
 BRAND = "CENTUMNOVA"
 LANGUAGES = ("ko", "en")
-PAGES = {"home": "", "privacy": "privacy/", "terms": "terms/", "404": "404.html"}
+PAGES = {"home": "", "privacy": "privacy/", "terms": "terms/", "docu_privacy": "apps/docu-diet/privacy/", "404": "404.html"}
+GOOGLE_PARTNER_PRIVACY = "https://policies.google.com/technologies/partner-sites"
 
 COPY = {
     "ko": {
@@ -39,6 +40,20 @@ COPY = {
         "contact_action": "이메일 보내기", "privacy": "개인정보처리방침", "terms": "이용약관",
         "theme": "다크 모드", "skip": "본문 바로가기", "missing": "페이지를 찾을 수 없습니다",
         "missing_body": "홈으로 돌아가 원하는 정보를 찾아보세요.",
+        "docu_privacy": "DOCU-다이어트 개인정보처리방침",
+        "docu_privacy_sections": (
+            ("적용 범위", "이 방침은 센텀노바가 제공하는 안드로이드 앱 DOCU-다이어트(이하 “앱”)에 적용됩니다. 시행일: 2026년 12월 1일."),
+            ("문서는 휴대폰 밖으로 보내지 않습니다", "앱에서 고른 PDF·한글·워드 문서와 그 내용은 휴대폰 안에서만 변환합니다. 문서와 변환 결과(.md, 도면 PDF)를 센텀노바나 다른 서버로 보내지 않으며, 센텀노바는 이를 수집·저장하지 않습니다. 변환을 위해 앱 내부에 잠시 만든 사본은 변환이 끝나면 지웁니다. 결과 파일은 휴대폰의 다운로드 › DOCU Diet 폴더에 저장되며, 이용자가 직접 지우거나 공유할 수 있습니다."),
+            ("센텀노바가 수집하는 정보", "앱에는 회원가입이 없고, 센텀노바는 이름·연락처·문서 내용 등 이용자를 식별할 수 있는 정보를 수집하지 않습니다. 화면 언어, 변환 횟수, 광고 제거 구매 여부는 휴대폰 안에만 저장됩니다."),
+            ("광고 (Google AdMob)", "무료 버전은 Google AdMob 광고를 보여 줍니다. 광고를 보여 주고 성과를 측정하기 위해 Google은 광고 ID, 기기·앱 정보, IP 주소, 광고 조회·클릭 정보를 처리할 수 있습니다. 유럽경제지역·영국 등 법이 요구하는 지역에서는 광고 전에 동의를 묻고, 앱의 “광고 개인정보 설정”에서 언제든 바꿀 수 있습니다. 광고 ID는 휴대폰 설정에서 재설정하거나 삭제할 수 있습니다."),
+            ("광고 제거 구매 (Google Play 결제)", "광고 제거는 Google Play 결제로 판매합니다. 결제 정보는 Google이 처리하며, 앱은 구매 여부만 확인하고 카드 번호 등 결제 정보를 받지 않습니다."),
+            ("휴대폰 안 글자 인식", "스캔된 PDF의 글자는 Google ML Kit로 휴대폰 안에서 인식합니다. 문서 이미지와 글자는 휴대폰 밖으로 보내지 않습니다. ML Kit는 서비스 개선을 위해 문서 내용이 아닌 사용·성능 정보를 Google에 보낼 수 있습니다."),
+            ("처리 위탁 및 제3자", "위 광고와 결제를 위해 Google LLC가 해당 정보를 처리합니다. 그 밖에 이용자 정보를 다른 곳에 제공하거나 판매하지 않습니다."),
+            ("보관과 파기", "센텀노바는 앱 이용자의 개인정보를 보관하지 않습니다. 휴대폰에 저장된 설정과 결과 파일은 앱을 지우거나 파일을 직접 지우면 삭제됩니다. 문의 메일은 답변 후 지체 없이 파기하며, 법령상 보존 의무가 있는 경우 그 기간 동안만 보관합니다."),
+            ("아동", "앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다."),
+            ("이용자의 권리와 문의", "개인정보의 열람·정정·삭제·처리 정지를 요청하거나 이 방침에 관해 문의하려면 아래 이메일로 연락해 주세요. 개인정보 보호책임자: 대표 나수연."),
+            ("방침의 변경", "이 방침을 바꾸면 이 페이지에 시행일과 함께 알립니다."),
+        ),
         "privacy_sections": (
             ("적용 범위", "이 방침은 센텀노바 공식 홈페이지에 적용됩니다. 앱의 개인정보 처리 방식은 각 앱의 개인정보처리방침에서 안내합니다."),
             ("홈페이지 이용", "홈페이지는 회원가입, 입력 양식, 광고 및 방문 분석 도구를 사용하지 않습니다. 표시 모드 설정은 브라우저의 로컬 저장소에 기록되며, 사이트 기능을 통해 센텀노바로 전송되지 않습니다."),
@@ -76,6 +91,20 @@ COPY = {
         "contact_action": "Send an email", "privacy": "Privacy policy", "terms": "Terms of use",
         "theme": "Dark mode", "skip": "Skip to content", "missing": "Page not found",
         "missing_body": "Return to the homepage to find what you were looking for.",
+        "docu_privacy": "DOCU-Diet Privacy Policy",
+        "docu_privacy_sections": (
+            ("Scope", "This policy applies to DOCU-Diet (the “App”), an Android app by CENTUMNOVA. Effective date: December 1, 2026."),
+            ("Your documents never leave your phone", "The PDF, Hangul and Word documents you choose, and their contents, are converted on your phone only. Neither the documents nor the results (.md and drawings PDF) are sent to CENTUMNOVA or any other server, and CENTUMNOVA does not collect or store them. A temporary copy made inside the App for conversion is deleted when the conversion ends. Results are saved in Downloads › DOCU Diet on your phone, where you can delete or share them."),
+            ("Information CENTUMNOVA collects", "The App has no accounts, and CENTUMNOVA does not collect your name, contact details, document contents or other information that identifies you. Your display language, number of conversions and ad-removal purchase status are stored only on your phone."),
+            ("Ads (Google AdMob)", "The free version shows Google AdMob ads. To serve and measure ads, Google may process your advertising ID, device and app information, IP address, and ad views and clicks. Where the law requires it, such as in the EEA and the UK, the App asks for consent before showing ads, and you can change your choice at any time under “Ad privacy settings” in the App. You can reset or delete your advertising ID in your phone settings."),
+            ("Remove-ads purchase (Google Play Billing)", "Ad removal is sold through Google Play Billing. Google processes the payment; the App only checks whether you bought it and never receives your card or other payment details."),
+            ("On-device text recognition", "Text in scanned PDFs is recognized on your phone with Google ML Kit. Document images and text are not sent off your phone. ML Kit may send usage and performance information, not document contents, to Google to improve its service."),
+            ("Processors and third parties", "Google LLC processes the information described above for ads and purchases. We do not provide or sell your information to anyone else."),
+            ("Retention and deletion", "CENTUMNOVA keeps no personal data of App users. Settings and result files on your phone are deleted when you uninstall the App or delete the files. Emails we receive are deleted once answered, unless the law requires us to keep them for a set period."),
+            ("Children", "The App is not directed to children under 14, and we do not knowingly collect children’s personal data."),
+            ("Your rights and contact", "To request access, correction, deletion or suspension of processing, or to ask about this policy, email us at the address below. Privacy officer: Suyeon Na, Representative."),
+            ("Changes", "If we change this policy, we will post the new version on this page with its effective date."),
+        ),
         "privacy_sections": (
             ("Scope", "This policy applies to the CENTUMNOVA website. Each app can provide a separate privacy policy covering how it handles personal data."),
             ("Website use", "This site uses no accounts, web forms, advertising, or traffic analytics. Your display preference is stored in your browser’s local storage. The site does not transmit it to CENTUMNOVA."),
@@ -293,6 +322,9 @@ def document(lang, page):
     if page == "privacy":
         label = "GitHub 개인정보처리방침" if lang == "ko" else "GitHub Privacy Statement"
         links += f'<p><a href="{GITHUB_PRIVACY}">{label} {ARROW}</a></p>'
+    if page == "docu_privacy":
+        label = "Google이 광고 파트너 앱의 정보를 사용하는 방법" if lang == "ko" else "How Google uses information from apps that use its services"
+        links += f'<p><a href="{GOOGLE_PARTNER_PRIVACY}">{label} {ARROW}</a></p>'
     return layout(lang, page, c[page], f'''
     <article class="shell document"><h1>{esc(c[page])}</h1>{"".join(sections)}{links}</article>''')
 
