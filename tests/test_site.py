@@ -106,3 +106,7 @@ class BuiltSiteTests(unittest.TestCase):
             home = (OUTPUT / prefix / "index.html").read_text(encoding="utf-8")
             self.assertIn("/" + prefix + "apps/docu-diet/privacy/", home)
 
+    def test_app_ads_txt_authorizes_our_admob_account(self):
+        lines = (OUTPUT / "app-ads.txt").read_text(encoding="utf-8").splitlines()
+        self.assertIn("google.com, pub-8273707768370294, DIRECT, f08c47fec0942fa0", lines)
+
