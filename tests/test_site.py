@@ -65,7 +65,8 @@ class BuiltSiteTests(unittest.TestCase):
     def test_sitemap_lists_only_canonical_pages(self):
         sitemap = ET.parse(OUTPUT / "sitemap.xml")
         locations = {element.text for element in sitemap.iterfind(".//{*}loc")}
-        expected = {SITE + path for path in ("/", "/en/", "/privacy/", "/en/privacy/", "/terms/", "/en/terms/")}
+        expected = {SITE + path for path in ("/", "/en/", "/privacy/", "/en/privacy/", "/terms/", "/en/terms/",
+                                             "/apps/docu-diet/privacy/", "/en/apps/docu-diet/privacy/")}
         self.assertEqual(locations, expected)
         for location in locations:
             path = Path(urlsplit(location).path.lstrip("/")) / "index.html"
@@ -89,3 +90,23 @@ class BuiltSiteTests(unittest.TestCase):
         app["google_play"] = "javascript:alert(1)"
         with self.assertRaises(ValueError):
             app_cards([app], "en")
+
+    def test_docu_diet_privacy_policy_in_both_languages(self):
+        for prefix, language, promise in (
+            ("", "ko", "휴대폰 밖으로 보내지 않습니다"),
+            ("en/", "en", "never leave your phone"),
+        ):
+            path = prefix + "apps/docu-diet/privacy/index.html"
+            with self.subTest(page=path):
+                self.assertEqual(self.pages[path].language, language)
+                text = (OUTPUT / path).read_text(encoding="utf-8")
+                self.assertIn(promise, text)
+                self.assertIn("AdMob", text)
+                self.assertIn("https://policies.google.com/technologies/partner-sites", text)
+            home = (OUTPUT / prefix / "index.html").read_text(encoding="utf-8")
+            self.assertIn("/" + prefix + "apps/docu-diet/privacy/", home)
+
+    def test_app_ads_txt_authorizes_our_admob_account(self):
+        lines = (OUTPUT / "app-ads.txt").read_text(encoding="utf-8").splitlines()
+        self.assertIn("google.com, pub-8273707768370294, DIRECT, f08c47fec0942fa0", lines)
+

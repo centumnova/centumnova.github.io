@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "name": {
+      "ko": "DOCU-다이어트",
+      "en": "DOCU-Diet"
+    },
+    "description": {
+      "ko": "PDF·한글(hwp)·워드 문서를 AI에 올리기 좋게 가볍게. 글은 .md로, 도면·그림은 도면 PDF로 바꾸고, 모든 변환은 휴대폰 안에서만 합니다.",
+      "en": "Slims PDF, Hangul (hwp) and Word documents down for AI chats: text into .md, drawings and figures into one PDF, all converted on your phone."
+    },
+    "status": "development",
+    "privacy": {
+      "ko": "/apps/docu-diet/privacy/",
+      "en": "/en/apps/docu-diet/privacy/"
+    }
+  }
+]
