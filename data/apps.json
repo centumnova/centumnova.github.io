@@ -1,6 +1,23 @@
 [
   {
     "name": {
+      "ko": "글밭",
+      "en": "Glbat"
+    },
+    "description": {
+      "ko": "종이책을 비추면 다른 독자의 밑줄과 메모가 보여요. 바코드로 책을 꽂아 나만의 서재를 만들고, 문장에 형광펜과 메모를 남기며 방명록과 독서 모임으로 함께 읽어요.",
+      "en": "Point your phone at a paper book to see other readers' underlines and notes. Build your shelf by barcode, highlight sentences, leave notes, and read together in guestbooks and reading clubs."
+    },
+    "status": "development",
+    "icon": "/assets/glbat-icon.png",
+    "google_play": "https://play.google.com/store/apps/details?id=com.booknote.app",
+    "privacy": {
+      "ko": "https://asia-northeast3-booknote-app-kr.cloudfunctions.net/legal/privacy",
+      "en": "https://asia-northeast3-booknote-app-kr.cloudfunctions.net/legal/privacy"
+    }
+  },
+  {
+    "name": {
       "ko": "DOCU-다이어트",
       "en": "DOCU-Diet"
     },
