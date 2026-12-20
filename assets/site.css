@@ -91,6 +91,38 @@ nav a[aria-current] { color: var(--accent); }
 .featured .section-label { color: #3f7a3a; }
 .featured h2 { color: #2b2118; }
 .featured-tagline { margin-top: 6px; color: #5a4632; font-size: 1.2rem; font-weight: 750; }
+.featured-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.soft { border-color: #c9b59a; color: #4a3826; background: #fffaf2; }
+.soft:hover { background: #f1e5d3; }
+.guide-hero { background: #f7efe3; color: #2b2118; border-bottom: 1px solid #e6d8c3; }
+.guide-hero-inner { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; padding-block: 64px; }
+.guide-hero img { border-radius: 18px; box-shadow: 0 10px 24px -14px #5a3d1c80; }
+.guide-hero h1 { font-size: clamp(2rem, 4.4vw, 3.3rem); color: #2b2118; }
+.guide-hero p { margin: 12px 0 18px; max-width: 46em; color: #5a4a3a; word-break: keep-all; }
+.guide-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+.guide-facts li { padding: 4px 12px; border-radius: 999px; background: #fffaf2; border: 1px solid #e6d8c3; color: #5a4632; font-size: .85rem; font-weight: 650; }
+.guide { display: grid; grid-template-columns: 220px 1fr; gap: 48px; padding-block: 56px 80px; }
+.guide-toc { position: sticky; top: 24px; align-self: start; }
+.guide-toc p { color: var(--muted); font-size: .8rem; font-weight: 750; letter-spacing: .08em; }
+.guide-toc ol { margin: 10px 0 0; padding-left: 1.2em; color: var(--muted); }
+.guide-toc li { margin: 6px 0; font-size: .92rem; }
+.guide-toc a { color: var(--ink); text-decoration: none; }
+.guide-toc a:hover { color: var(--accent); }
+.guide-step { display: grid; grid-template-columns: 240px 1fr; gap: 36px; align-items: center; padding-block: 28px; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+.guide-step img { width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 14px 30px -20px #10193280; }
+.guide-number { color: #3f7a3a; font-weight: 800; letter-spacing: .1em; font-size: .85rem; }
+.guide-step h2, .guide-panel h2 { margin: 4px 0 12px; font-size: clamp(1.35rem, 2.4vw, 1.8rem); word-break: keep-all; }
+.guide-step p, .guide-panel li, .guide-panel p { color: var(--muted); word-break: keep-all; }
+.guide-step p + p { margin-top: 10px; }
+.guide b { color: var(--ink); }
+.guide-panel { margin-top: 36px; padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--subtle); scroll-margin-top: 16px; }
+.guide-panel ul { margin: 0; padding-left: 1.2em; }
+.guide-panel li + li { margin-top: 10px; }
+.guide-panel details { padding: 14px 0; border-top: 1px solid var(--line); }
+.guide-panel details:first-of-type { border-top: 0; }
+.guide-panel summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.guide-panel details p { margin-top: 8px; }
+.guide-help { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
 .featured-copy > p:not(.section-label):not(.featured-tagline) { margin: 14px 0 26px; color: #5a4a3a; word-break: keep-all; }
 .section-label { margin-bottom: 10px; color: var(--accent); font-weight: 750; font-size: .8125rem; }
 .section h2 { font-size: clamp(1.8rem, 3.7vw, 3.12rem); word-break: keep-all; }
@@ -133,6 +165,8 @@ address a { width: fit-content; }
   .header-inner { gap: 12px; }
   .hero-inner { min-height: 480px; }
   .featured-inner { gap: 28px; }
+  .guide { grid-template-columns: 1fr; gap: 24px; }
+  .guide-toc { position: static; }
 }
 @media (max-width: 650px) {
   .shell { width: calc(100% - 36px); }
@@ -144,6 +178,10 @@ address a { width: fit-content; }
   .art { margin: -16px auto -35px; width: min(100%, 340px); }
   .section { padding-block: 48px; }
   .about, .contact-inner, .featured-inner { grid-template-columns: 1fr; gap: 22px; }
+  .guide-hero-inner { grid-template-columns: 1fr; gap: 16px; padding-block: 40px; }
+  .guide-step { grid-template-columns: 1fr; gap: 18px; }
+  .guide-step img { width: min(70%, 260px); justify-self: center; }
+  .guide-panel { padding: 20px; }
   .card { padding: 15px; }
   .card-grid { gap: 9px; }
   .footer-inner { justify-content: flex-start; flex-wrap: wrap; padding-block: 18px; gap: 12px 20px; }
