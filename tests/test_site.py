@@ -62,6 +62,16 @@ class BuiltSiteTests(unittest.TestCase):
                     if url.fragment:
                         self.assertIn(url.fragment, self.pages[target].ids)
 
+    def test_stylesheet_and_script_links_change_with_their_files(self):
+        import hashlib
+        for name in ("site.css", "theme.js"):
+            digest = hashlib.sha256((ROOT / "assets" / name).read_bytes()).hexdigest()[:10]
+            for page, document in self.pages.items():
+                if page.startswith("google"):  # Search Console verification file, not a site page
+                    continue
+                with self.subTest(page=page, asset=name):
+                    self.assertIn(f"/assets/{name}?v={digest}", document.links)
+
     def test_sitemap_lists_only_canonical_pages(self):
         sitemap = ET.parse(OUTPUT / "sitemap.xml")
         locations = {element.text for element in sitemap.iterfind(".//{*}loc")}
