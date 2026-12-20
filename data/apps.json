@@ -22,6 +22,10 @@
     },
     "icon": "/assets/glbat-icon.png",
     "google_play": "https://play.google.com/store/apps/details?id=com.booknote.app",
+    "guide": {
+      "ko": "/apps/glbat/",
+      "en": "/en/apps/glbat/"
+    },
     "privacy": {
       "ko": "https://asia-northeast3-booknote-app-kr.cloudfunctions.net/legal/privacy",
       "en": "https://asia-northeast3-booknote-app-kr.cloudfunctions.net/legal/privacy"

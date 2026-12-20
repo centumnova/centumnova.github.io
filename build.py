@@ -13,7 +13,8 @@ SITE = "https://centumnova.github.io"
 EMAIL = "centumnova@gmail.com"
 BRAND = "CENTUMNOVA"
 LANGUAGES = ("ko", "en")
-PAGES = {"home": "", "privacy": "privacy/", "terms": "terms/", "docu_privacy": "apps/docu-diet/privacy/", "404": "404.html"}
+PAGES = {"home": "", "privacy": "privacy/", "terms": "terms/", "docu_privacy": "apps/docu-diet/privacy/",
+         "glbat_guide": "apps/glbat/", "404": "404.html"}
 GOOGLE_PARTNER_PRIVACY = "https://policies.google.com/technologies/partner-sites"
 
 COPY = {
@@ -35,7 +36,8 @@ COPY = {
                      "플레이와 상호작용을 통해 즐거움을 주는 디지털 콘텐츠를 개발합니다."),
         "apps_title": "센텀노바의 앱", "empty": "공개된 앱이 없습니다. 앱 출시 소식은 이곳에서 안내합니다.",
         "status": {"planned": "출시 예정", "development": "개발 중", "released": "출시"},
-        "store": "Google Play에서 보기", "new_release": "새로 출시", "get_app": "Google Play에서 받기", "contact_title": "센텀노바에 문의하세요",
+        "store": "Google Play에서 보기", "new_release": "새로 출시", "get_app": "Google Play에서 받기",
+        "guide": "사용법 보기", "guide_contents": "목차", "guide_help": "더 궁금한 점은 이메일로 물어봐 주세요.", "back_home": "홈으로", "contact_title": "센텀노바에 문의하세요",
         "contact_intro": "제품, 협업 및 기타 문의는 공식 이메일로 보내 주세요.",
         "contact_action": "이메일 보내기", "privacy": "개인정보처리방침", "terms": "이용약관",
         "theme": "다크 모드", "skip": "본문 바로가기", "missing": "페이지를 찾을 수 없습니다",
@@ -86,7 +88,8 @@ COPY = {
                      "Games and interactive digital content designed for people to enjoy."),
         "apps_title": "CENTUMNOVA apps", "empty": "No apps are publicly listed yet. Check here for release updates.",
         "status": {"planned": "Coming soon", "development": "In development", "released": "Released"},
-        "store": "View on Google Play", "new_release": "New release", "get_app": "Get it on Google Play", "contact_title": "Get in touch with CENTUMNOVA",
+        "store": "View on Google Play", "new_release": "New release", "get_app": "Get it on Google Play",
+        "guide": "How to use", "guide_contents": "Contents", "guide_help": "Have another question? Email us.", "back_home": "Home", "contact_title": "Get in touch with CENTUMNOVA",
         "contact_intro": "Email us for product, collaboration, or general inquiries.",
         "contact_action": "Send an email", "privacy": "Privacy policy", "terms": "Terms of use",
         "theme": "Dark mode", "skip": "Skip to content", "missing": "Page not found",
@@ -178,6 +181,9 @@ def app_cards(apps, lang):
         links = []
         if status == "released" and play:
             links.append(f'<a href="{external_link(play, "play.google.com")}">{esc(c["store"])} {ARROW}</a>')
+        guide = app.get("guide", {}).get(lang)
+        if guide:
+            links.append(f'<a href="{privacy_link(guide)}">{esc(c["guide"])}</a>')
         if privacy:
             links.append(f'<a href="{privacy_link(privacy)}">{esc(c["privacy"])}</a>')
         cards.append(f'''<article class="card app-card">
@@ -207,6 +213,8 @@ def featured_section(app, lang):
     if not (ROOT / image.lstrip("/")).is_file():
         raise ValueError(f"Missing featured image: {image}")
     play = external_link(app["google_play"], "play.google.com")
+    guide = app.get("guide", {}).get(lang)
+    guide_link = f'<a class="button soft" href="{privacy_link(guide)}">{esc(c["guide"])} →</a>' if guide else ""
     return f'''
     <section class="section featured" id="featured" aria-labelledby="featured-title">
       <div class="shell featured-inner">
@@ -216,7 +224,7 @@ def featured_section(app, lang):
           <h2 id="featured-title">{esc(app["name"][lang])}</h2>
           <p class="featured-tagline">{esc(feature["tagline"][lang])}</p>
           <p>{esc(feature["pitch"][lang])}</p>
-          <a class="button primary" href="{play}">{esc(c["get_app"])} {ARROW}</a>
+          <div class="featured-actions"><a class="button primary" href="{play}">{esc(c["get_app"])} {ARROW}</a>{guide_link}</div>
         </div>
       </div>
     </section>'''
@@ -365,6 +373,60 @@ def document(lang, page):
     <article class="shell document"><h1>{esc(c[page])}</h1>{"".join(sections)}{links}</article>''')
 
 
+def rich(value):
+    """Escape guide text, keeping only <b> emphasis."""
+    return esc(value).replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>")
+
+
+def local_asset(path):
+    if not re.fullmatch(r"/assets/[a-zA-Z0-9][a-zA-Z0-9._/-]*", path) or ".." in path:
+        raise ValueError("Guide images must be local assets.")
+    if not (ROOT / path.lstrip("/")).is_file():
+        raise ValueError(f"Missing guide image: {path}")
+    return esc(path)
+
+
+def guide_page(lang, page, apps):
+    c = COPY[lang]
+    app = next(a for a in apps if a.get("guide"))
+    guide = json.loads((ROOT / "data/guides/glbat.json").read_text(encoding="utf-8"))
+    play = external_link(app["google_play"], "play.google.com") if app["status"] == "released" and app.get("google_play") else ""
+    toc, steps = [], []
+    for number, step in enumerate(guide["steps"], 1):
+        anchor = f"step-{number}"
+        toc.append(f'<li><a href="#{anchor}">{esc(step["title"][lang])}</a></li>')
+        body = "".join(f"<p>{rich(p)}</p>" for p in step["body"][lang])
+        steps.append(f'''<section class="guide-step" id="{anchor}">
+          <img src="{local_asset(step["image"])}" width="540" height="960" alt="" loading="lazy">
+          <div><p class="guide-number">{number:02d}</p><h2>{esc(step["title"][lang])}</h2>{body}</div>
+        </section>''')
+    safety, faq = guide["safety"], guide["faq"]
+    toc.append(f'<li><a href="#safety">{esc(safety["title"][lang])}</a></li>')
+    toc.append(f'<li><a href="#faq">{esc(faq["title"][lang])}</a></li>')
+    questions = "".join(f'''<details><summary>{esc(item["q"][lang])}</summary><p>{rich(item["a"][lang])}</p></details>'''
+                        for item in faq["items"])
+    store = f'<a class="button primary" href="{play}">{esc(c["get_app"])} {ARROW}</a>' if play else ""
+    return layout(lang, page, guide["title"][lang], f'''
+    <section class="guide-hero">
+      <div class="shell guide-hero-inner">
+        <img src="{local_asset(app["icon"])}" width="72" height="72" alt="">
+        <div><h1>{esc(guide["title"][lang])}</h1><p>{esc(guide["lead"][lang])}</p>
+        <ul class="guide-facts">{"".join(f"<li>{esc(f)}</li>" for f in guide["facts"][lang])}</ul>
+        <div class="featured-actions">{store}</div></div>
+      </div>
+    </section>
+    <div class="shell guide">
+      <aside class="guide-toc" aria-label="{esc(c["guide_contents"])}"><p>{esc(c["guide_contents"])}</p><ol>{"".join(toc)}</ol></aside>
+      <div class="guide-body">{"".join(steps)}
+        <section class="guide-panel" id="safety"><h2>{esc(safety["title"][lang])}</h2>
+          <ul>{"".join(f"<li>{rich(item)}</li>" for item in safety["items"][lang])}</ul></section>
+        <section class="guide-panel" id="faq"><h2>{esc(faq["title"][lang])}</h2>{questions}</section>
+        <section class="guide-panel guide-help"><p>{esc(c["guide_help"])}</p>
+          <a class="button primary" href="mailto:{EMAIL}">{EMAIL} {ARROW}</a></section>
+      </div>
+    </div>''')
+
+
 def build(publish=False):
     apps = json.loads((ROOT / "data/apps.json").read_text(encoding="utf-8"))
     if not isinstance(apps, list):
@@ -382,7 +444,12 @@ def build(publish=False):
                 <p>{esc(c["missing_body"])}</p><a class="button primary" href="{route(lang)}">{esc(c["nav"][0])}</a></section>''')
                 continue
             ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = SITE + url
-            files[path] = homepage(lang, apps) if page == "home" else document(lang, page)
+            if page == "home":
+                files[path] = homepage(lang, apps)
+            elif page == "glbat_guide":
+                files[path] = guide_page(lang, page, apps)
+            else:
+                files[path] = document(lang, page)
 
     output = ROOT / "_site"
     if output.exists():

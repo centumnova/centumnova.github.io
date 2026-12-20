@@ -62,11 +62,22 @@ class BuiltSiteTests(unittest.TestCase):
                     if url.fragment:
                         self.assertIn(url.fragment, self.pages[target].ids)
 
+    def test_glbat_guide_is_linked_and_complete(self):
+        for prefix, guide in (("", "/apps/glbat/"), ("en/", "/en/apps/glbat/")):
+            with self.subTest(language=prefix or "ko"):
+                self.assertIn(guide, self.pages[prefix + "index.html"].links)
+                page = (OUTPUT / prefix / "apps/glbat/index.html").read_text(encoding="utf-8")
+                for anchor in ("step-1", "step-6", "safety", "faq"):
+                    self.assertIn(f'id="{anchor}"', page)
+                self.assertIn("play.google.com/store/apps/details?id=com.booknote.app", page)
+                self.assertNotIn("&lt;b&gt;", page)
+
     def test_sitemap_lists_only_canonical_pages(self):
         sitemap = ET.parse(OUTPUT / "sitemap.xml")
         locations = {element.text for element in sitemap.iterfind(".//{*}loc")}
         expected = {SITE + path for path in ("/", "/en/", "/privacy/", "/en/privacy/", "/terms/", "/en/terms/",
-                                             "/apps/docu-diet/privacy/", "/en/apps/docu-diet/privacy/")}
+                                             "/apps/docu-diet/privacy/", "/en/apps/docu-diet/privacy/",
+                                             "/apps/glbat/", "/en/apps/glbat/")}
         self.assertEqual(locations, expected)
         for location in locations:
             path = Path(urlsplit(location).path.lstrip("/")) / "index.html"
