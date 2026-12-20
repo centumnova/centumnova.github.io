@@ -9,6 +9,17 @@
       "en": "Point your phone at a paper book to see other readers' underlines and notes. Build your shelf by barcode, highlight sentences, leave notes, and read together in guestbooks and reading clubs."
     },
     "status": "released",
+    "featured": {
+      "image": "/assets/glbat-feature.jpg",
+      "tagline": {
+        "ko": "같은 글, 다른 생각",
+        "en": "Same page, different thoughts"
+      },
+      "pitch": {
+        "ko": "종이책을 휴대폰으로 비추면 같은 책을 읽은 다른 독자의 밑줄과 메모가 떠올라요. 나만의 생각을 남기고, 댓글로 이야기하고, 고양이가 쉬어 가는 나만의 서가를 꾸며 보세요.",
+        "en": "Point your phone at a paper book and the underlines and notes of other readers appear right on the page. Leave your own thoughts, talk in the comments, and decorate a cozy shelf of your own."
+      }
+    },
     "icon": "/assets/glbat-icon.png",
     "google_play": "https://play.google.com/store/apps/details?id=com.booknote.app",
     "privacy": {

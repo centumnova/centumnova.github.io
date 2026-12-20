@@ -35,7 +35,7 @@ COPY = {
                      "플레이와 상호작용을 통해 즐거움을 주는 디지털 콘텐츠를 개발합니다."),
         "apps_title": "센텀노바의 앱", "empty": "공개된 앱이 없습니다. 앱 출시 소식은 이곳에서 안내합니다.",
         "status": {"planned": "출시 예정", "development": "개발 중", "released": "출시"},
-        "store": "Google Play에서 보기", "contact_title": "센텀노바에 문의하세요",
+        "store": "Google Play에서 보기", "new_release": "새로 출시", "get_app": "Google Play에서 받기", "contact_title": "센텀노바에 문의하세요",
         "contact_intro": "제품, 협업 및 기타 문의는 공식 이메일로 보내 주세요.",
         "contact_action": "이메일 보내기", "privacy": "개인정보처리방침", "terms": "이용약관",
         "theme": "다크 모드", "skip": "본문 바로가기", "missing": "페이지를 찾을 수 없습니다",
@@ -86,7 +86,7 @@ COPY = {
                      "Games and interactive digital content designed for people to enjoy."),
         "apps_title": "CENTUMNOVA apps", "empty": "No apps are publicly listed yet. Check here for release updates.",
         "status": {"planned": "Coming soon", "development": "In development", "released": "Released"},
-        "store": "View on Google Play", "contact_title": "Get in touch with CENTUMNOVA",
+        "store": "View on Google Play", "new_release": "New release", "get_app": "Get it on Google Play", "contact_title": "Get in touch with CENTUMNOVA",
         "contact_intro": "Email us for product, collaboration, or general inquiries.",
         "contact_action": "Send an email", "privacy": "Privacy policy", "terms": "Terms of use",
         "theme": "Dark mode", "skip": "Skip to content", "missing": "Page not found",
@@ -189,6 +189,39 @@ def app_cards(apps, lang):
     return f'<div class="card-grid">{"".join(cards)}</div>'
 
 
+def featured_app(apps):
+    for app in apps:
+        if app.get("featured") and app["status"] == "released" and app.get("google_play"):
+            return app
+    return None
+
+
+def featured_section(app, lang):
+    c = COPY[lang]
+    if not app:
+        return ""
+    feature = app["featured"]
+    image = feature["image"]
+    if not re.fullmatch(r"/assets/[a-zA-Z0-9][a-zA-Z0-9._/-]*", image) or ".." in image:
+        raise ValueError("Featured images must be local assets.")
+    if not (ROOT / image.lstrip("/")).is_file():
+        raise ValueError(f"Missing featured image: {image}")
+    play = external_link(app["google_play"], "play.google.com")
+    return f'''
+    <section class="section featured" id="featured" aria-labelledby="featured-title">
+      <div class="shell featured-inner">
+        <a class="featured-art" href="{play}" tabindex="-1" aria-hidden="true"><img src="{esc(image)}" width="1024" height="500" alt=""></a>
+        <div class="featured-copy">
+          <p class="section-label">{esc(c["new_release"])}</p>
+          <h2 id="featured-title">{esc(app["name"][lang])}</h2>
+          <p class="featured-tagline">{esc(feature["tagline"][lang])}</p>
+          <p>{esc(feature["pitch"][lang])}</p>
+          <a class="button primary" href="{play}">{esc(c["get_app"])} {ARROW}</a>
+        </div>
+      </div>
+    </section>'''
+
+
 def wordmark():
     return f'<img src="/assets/mark.svg" width="32" height="32" alt=""><span>{esc(BRAND)}</span>'
 
@@ -273,6 +306,9 @@ def homepage(lang, apps):
         "name": BRAND, "alternateName": "센텀노바", "url": SITE + "/",
         "email": EMAIL, "address": c["address"],
     }, ensure_ascii=False).replace("<", "\\u003c")
+    featured = featured_app(apps)
+    hero_first = (f'<a class="button primary" href="#featured">{esc(featured["name"][lang])} {esc(c["new_release"])} <span aria-hidden="true">↓</span></a>'
+                  if featured else f'<a class="button primary" href="#business">{esc(c["nav"][2])} <span aria-hidden="true">↓</span></a>')
     return layout(lang, "home", BRAND, f'''
     <section class="hero" aria-labelledby="hero-title">
       <div class="shell hero-inner">
@@ -281,7 +317,7 @@ def homepage(lang, apps):
           <h1 id="hero-title">{multiline(c["slogan"])}</h1>
           <p>{multiline(c["intro"])}</p>
           <div class="hero-actions">
-            <a class="button primary" href="#business">{esc(c["nav"][2])} <span aria-hidden="true">↓</span></a>
+            {hero_first}
             <a class="button outline" href="#contact">{esc(c["nav"][4])} {ARROW}</a>
           </div>
         </div>
@@ -289,7 +325,7 @@ def homepage(lang, apps):
           <div class="orbit orbit-c"></div><div class="planet"></div><div class="satellite"></div><div class="spark"></div>
         </div>
       </div>
-    </section>
+    </section>{featured_section(featured, lang)}
     <section class="section shell about" id="about" aria-labelledby="about-title">
       <div><p class="section-label">{esc(c["nav"][1])}</p><h2 id="about-title">{multiline(c["about_title"])}</h2></div>
       <div class="about-copy">{"".join(f"<p>{esc(p)}</p>" for p in c["about"])}</div>
