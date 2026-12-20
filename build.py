@@ -1,5 +1,6 @@
 """Build the bilingual CENTUMNOVA website with Python's standard library."""
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -230,6 +231,12 @@ def featured_section(app, lang):
     </section>'''
 
 
+def versioned(asset):
+    """Add a content hash so browsers fetch the new file after each change."""
+    digest = hashlib.sha256((ROOT / asset.lstrip("/")).read_bytes()).hexdigest()[:10]
+    return f"{asset}?v={digest}"
+
+
 def wordmark():
     return f'<img src="/assets/mark.svg" width="32" height="32" alt=""><span>{esc(BRAND)}</span>'
 
@@ -270,8 +277,8 @@ def layout(lang, page, title, body):
   <meta property="og:locale" content="{"ko_KR" if lang == "ko" else "en_US"}">
   <!-- Search Console HTML file verification is supported via public/. -->
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <script src="/assets/theme.js"></script>
-  <link rel="stylesheet" href="/assets/site.css">
+  <script src="{versioned("/assets/theme.js")}"></script>
+  <link rel="stylesheet" href="{versioned("/assets/site.css")}">
 </head>
 <body>
   <a class="skip" href="#main">{esc(c["skip"])}</a>
